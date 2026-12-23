@@ -108,3 +108,375 @@
 		};
 	};
 };
+
+&tlmm {
+	mcu_vdd_default: mcu_vdd_default {
+		mux {
+			pins = "gpio45";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio45";
+			drive-strength = <2>;   /* 2 mA */
+			bias-disable;           /* NO PULL */
+			output-high;
+		};
+	};
+
+	hall_stick_vdd_default: hall_stick_vdd_default {
+		mux {
+			pins = "gpio46";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio46";
+			drive-strength = <2>;   /* 2 mA */
+			bias-disable;           /* NO PULL */
+			output-high;
+		};
+	};
+};
+
+&soc {
+	mcu_vdd_regulator: mcu_vdd_regulator {
+		compatible = "qti-regulator-fixed";
+		regulator-name = "mcu_vdd_regulator";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-enable-ramp-delay = <1000>;
+		gpio = <&tlmm 45 0>;
+		enable-active-high;
+		pinctrl-names = "default";
+		pinctrl-0 = <&mcu_vdd_default>;
+	};
+
+	hall_stick_vdd_regulator: hall_stick_vdd_regulator {
+		compatible = "qti-regulator-fixed";
+		regulator-name = "hall_stick_vdd_regulator";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-enable-ramp-delay = <1000>;
+		gpio = <&tlmm 46 0>;
+		enable-active-high;
+		pinctrl-names = "default";
+		pinctrl-0 = <&hall_stick_vdd_default>;
+	};
+};
+
+&tlmm {
+	key_joystick {
+		key_up_default: key_up_default {
+			mux {
+				pins = "gpio66";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio66";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_down_default: key_down_default {
+			mux {
+				pins = "gpio55";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio55";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_left_default: key_left_default {
+			mux {
+				pins = "gpio54";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio54";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_right_default: key_right_default {
+			mux {
+				pins = "gpio47";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio47";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_a_default: key_a_default {
+			mux {
+				pins = "gpio100";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio100";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_b_default: key_b_default {
+			mux {
+				pins = "gpio116";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio116";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_y_default: key_y_default {
+			mux {
+				pins = "gpio131";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio131";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_x_default: key_x_default {
+			mux {
+				pins = "gpio117";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio117";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_l1_default: key_l1_default {
+			mux {
+				pins = "gpio44";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio44";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_l2_default: key_l2_default {
+			mux {
+				pins = "gpio65";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio65";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_l3_default: key_l3_default {
+			mux {
+				pins = "gpio76";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio76";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_r1_default: key_r1_default {
+			mux {
+				pins = "gpio150";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio150";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_r2_default: key_r2_default {
+			mux {
+				pins = "gpio157";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio157";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_r3_default: key_r3_default {
+			mux {
+				pins = "gpio67";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio67";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_start_default: key_start_default {
+			mux {
+				pins = "gpio74";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio74";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_select_default: key_select_default {
+			mux {
+				pins = "gpio75";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio75";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_home_default: key_home_default {
+			mux {
+				pins = "gpio15";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio15";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	
+		key_rg_default: key_rg_default {
+			mux {
+				pins = "gpio69";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio69";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	};
+};
+
+&qupv3_se2_spi {
+	spi-max-frequency = <1400000>;
+	status = "okay";
+
+	joystick: anbernic_joystick@0 {
+		compatible = "anbernic,joystick";
+		reg = <0>;
+
+		vdd-supply = <&mcu_vdd_regulator>;
+		hall-supply = <&hall_stick_vdd_regulator>;
+
+		up-gpio = <&tlmm 66 GPIO_ACTIVE_LOW>;
+		down-gpio = <&tlmm 55 GPIO_ACTIVE_LOW>;
+		left-gpio = <&tlmm 54 GPIO_ACTIVE_LOW>;
+		right-gpio = <&tlmm 47 GPIO_ACTIVE_LOW>;
+		a-gpio = <&tlmm 100 GPIO_ACTIVE_LOW>;
+		b-gpio = <&tlmm 116 GPIO_ACTIVE_LOW>;
+		y-gpio = <&tlmm 131 GPIO_ACTIVE_LOW>;
+		x-gpio = <&tlmm 117 GPIO_ACTIVE_LOW>;
+		l1-gpio = <&tlmm 44 GPIO_ACTIVE_LOW>;
+		l2-gpio = <&tlmm 65 GPIO_ACTIVE_LOW>;
+		l3-gpio = <&tlmm 76 GPIO_ACTIVE_LOW>;
+		r1-gpio = <&tlmm 150 GPIO_ACTIVE_LOW>;
+		r2-gpio = <&tlmm 157 GPIO_ACTIVE_LOW>;
+		r3-gpio = <&tlmm 67 GPIO_ACTIVE_LOW>;
+		start-gpio = <&tlmm 74 GPIO_ACTIVE_LOW>;
+		select-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
+		/*
+		 * Stock maps the home key to back.
+		 * The device has no back key,
+		 * Instead it has "RG" key.
+		 * We use "RG" as back.
+		 */
+		home-gpio = <&tlmm 15 GPIO_ACTIVE_LOW>;
+		back-gpio = <&tlmm 69 GPIO_ACTIVE_LOW>;
+
+		anbernic,layout-nintendo;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&key_up_default>,
+			<&key_down_default>,
+			<&key_left_default>,
+			<&key_right_default>,
+			<&key_a_default>,
+			<&key_b_default>,
+			<&key_y_default>,
+			<&key_x_default>,
+			<&key_l1_default>,
+			<&key_l2_default>,
+			<&key_l3_default>,
+			<&key_r1_default>,
+			<&key_r2_default>,
+			<&key_r3_default>,
+			<&key_start_default>,
+			<&key_select_default>,
+			<&key_home_default>,
+			<&key_rg_default>;
+	};
+};
