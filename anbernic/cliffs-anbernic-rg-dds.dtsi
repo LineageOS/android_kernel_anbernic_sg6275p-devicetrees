@@ -1,5 +1,6 @@
 #include "../qcom/cliffs-mtp.dtsi"
 #include "../qcom/cliffs-pm7550ba.dtsi"
+#include <dt-bindings/clock/qcom,gcc-cliffs.h>
 
 &tlmm {
 	key_hall {
@@ -530,5 +531,426 @@
 		aw8693x_bst_vol_default = <8500>;
 		aw8693x_is_enabled_track_en;
 		aw8693x_is_enabled_auto_bst;
+	};
+};
+
+&tlmm {
+	gp3_pwm {
+		gp3_pwm_active: gp3_pwm_active {
+			mux {
+				pins = "gpio34";
+				function = "gcc_gp3";
+			};
+
+			config {
+				pins = "gpio34";
+				drive-strength = <2>;
+				bias-pull-up;
+			};
+		};
+
+		gp3_pwm_sleep: gp3_pwm_sleep {
+			mux {
+				pins = "gpio34";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio34";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+	};
+};
+
+&soc {
+	fan_reg: fan-reg {
+		compatible = "regulator-fixed";
+		regulator-name = "fan_reg";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		enable-active-high;
+		gpio = <&tlmm 73 GPIO_ACTIVE_HIGH>;
+	};
+
+	gp3_pwm: gp3-pwm {
+		compatible = "clk-pwm";
+		#pwm-cells = <2>;
+		clocks = <&gcc GCC_GP3_CLK>;
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&gp3_pwm_active>;
+		pinctrl-1 = <&gp3_pwm_sleep>;
+	};
+
+	fan0: pwm-fan {
+		compatible = "pwm-fan";
+		pwms = <&gp3_pwm 0 100000>;
+		cooling-levels = <0 40 65 75 90 100 120 150 175>;
+		fan-supply = <&fan_reg>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <79 IRQ_TYPE_EDGE_FALLING>;
+		pulses-per-revolution = <2>;
+		#cooling-cells = <2>;
+	};
+};
+
+&thermal_zones {
+	cpu-2-0-0 {
+		trips {
+			fan_cpu200_config0: fan-cpu200-config0 {
+				temperature = <55000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu200_config1: fan-cpu200-config1 {
+				temperature = <60000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu200_config2: fan-cpu200-config2 {
+				temperature = <65000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu200_config3: fan-cpu200-config3 {
+				temperature = <70000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu200_config4: fan-cpu200-config4 {
+				temperature = <75000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu200_config5: fan-cpu200-config5 {
+				temperature = <80000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu200_config6: fan-cpu200-config6 {
+				temperature = <85000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			fan_cdev_0 {
+				trip = <&fan_cpu200_config0>;
+				cooling-device = <&fan0 2 2>;
+			};
+
+			fan_cdev_1 {
+				trip = <&fan_cpu200_config1>;
+				cooling-device = <&fan0 3 3>;
+			};
+
+			fan_cdev_2 {
+				trip = <&fan_cpu200_config2>;
+				cooling-device = <&fan0 4 4>;
+			};
+
+			fan_cdev_3 {
+				trip = <&fan_cpu200_config3>;
+				cooling-device = <&fan0 5 5>;
+			};
+
+			fan_cdev_4 {
+				trip = <&fan_cpu200_config4>;
+				cooling-device = <&fan0 6 6>;
+			};
+
+			fan_cdev_5 {
+				trip = <&fan_cpu200_config5>;
+				cooling-device = <&fan0 7 7>;
+			};
+
+			fan_cdev_6 {
+				trip = <&fan_cpu200_config6>;
+				cooling-device = <&fan0 8 8>;
+			};
+		};
+	};
+
+	cpu-2-0-1 {
+		trips {
+			fan_cpu201_config0: fan-cpu201-config0 {
+				temperature = <55000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu201_config1: fan-cpu201-config1 {
+				temperature = <60000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu201_config2: fan-cpu201-config2 {
+				temperature = <65000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu201_config3: fan-cpu201-config3 {
+				temperature = <70000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu201_config4: fan-cpu201-config4 {
+				temperature = <75000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu201_config5: fan-cpu201-config5 {
+				temperature = <80000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_cpu201_config6: fan-cpu201-config6 {
+				temperature = <85000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			fan_cdev_0 {
+				trip = <&fan_cpu201_config0>;
+				cooling-device = <&fan0 2 2>;
+			};
+
+			fan_cdev_1 {
+				trip = <&fan_cpu201_config1>;
+				cooling-device = <&fan0 3 3>;
+			};
+
+			fan_cdev_2 {
+				trip = <&fan_cpu201_config2>;
+				cooling-device = <&fan0 4 4>;
+			};
+
+			fan_cdev_3 {
+				trip = <&fan_cpu201_config3>;
+				cooling-device = <&fan0 5 5>;
+			};
+
+			fan_cdev_4 {
+				trip = <&fan_cpu201_config4>;
+				cooling-device = <&fan0 6 6>;
+			};
+
+			fan_cdev_5 {
+				trip = <&fan_cpu201_config5>;
+				cooling-device = <&fan0 7 7>;
+			};
+
+			fan_cdev_6 {
+				trip = <&fan_cpu201_config6>;
+				cooling-device = <&fan0 8 8>;
+			};
+		};
+	};
+
+	gpuss-0 {
+		polling-delay-passive = <250>;
+
+		trips {
+			fan_gpuss0_config0: fan-gpuss0-config0 {
+				temperature = <50000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss0_config1: fan-gpuss0-config1 {
+				temperature = <55000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss0_config2: fan-gpuss0-config2 {
+				temperature = <60000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss0_config3: fan-gpuss0-config3 {
+				temperature = <65000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss0_config4: fan-gpuss0-config4 {
+				temperature = <70000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss0_config5: fan-gpuss0-config5 {
+				temperature = <75000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss0_config6: fan-gpuss0-config6 {
+				temperature = <80000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss0_config7: fan-gpuss0-config7 {
+				temperature = <85000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			fan_cdev_0 {
+				trip = <&fan_gpuss0_config0>;
+				cooling-device = <&fan0 1 1>;
+			};
+
+			fan_cdev_1 {
+				trip = <&fan_gpuss0_config1>;
+				cooling-device = <&fan0 2 2>;
+			};
+
+			fan_cdev_2 {
+				trip = <&fan_gpuss0_config2>;
+				cooling-device = <&fan0 3 3>;
+			};
+
+			fan_cdev_3 {
+				trip = <&fan_gpuss0_config3>;
+				cooling-device = <&fan0 4 4>;
+			};
+
+			fan_cdev_4 {
+				trip = <&fan_gpuss0_config4>;
+				cooling-device = <&fan0 5 5>;
+			};
+
+			fan_cdev_5 {
+				trip = <&fan_gpuss0_config5>;
+				cooling-device = <&fan0 6 6>;
+			};
+
+			fan_cdev_6 {
+				trip = <&fan_gpuss0_config6>;
+				cooling-device = <&fan0 7 7>;
+			};
+
+			fan_cdev_7 {
+				trip = <&fan_gpuss0_config7>;
+				cooling-device = <&fan0 8 8>;
+			};
+		};
+	};
+
+	gpuss-1 {
+		polling-delay-passive = <250>;
+
+		trips {
+			fan_gpuss1_config0: fan-gpuss1-config0 {
+				temperature = <50000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss1_config1: fan-gpuss1-config1 {
+				temperature = <55000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss1_config2: fan-gpuss1-config2 {
+				temperature = <60000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss1_config3: fan-gpuss1-config3 {
+				temperature = <65000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss1_config4: fan-gpuss1-config4 {
+				temperature = <70000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss1_config5: fan-gpuss1-config5 {
+				temperature = <75000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss1_config6: fan-gpuss1-config6 {
+				temperature = <80000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+
+			fan_gpuss1_config7: fan-gpuss1-config7 {
+				temperature = <85000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			fan_cdev_0 {
+				trip = <&fan_gpuss1_config0>;
+				cooling-device = <&fan0 1 1>;
+			};
+
+			fan_cdev_1 {
+				trip = <&fan_gpuss1_config1>;
+				cooling-device = <&fan0 2 2>;
+			};
+
+			fan_cdev_2 {
+				trip = <&fan_gpuss1_config2>;
+				cooling-device = <&fan0 3 3>;
+			};
+
+			fan_cdev_3 {
+				trip = <&fan_gpuss1_config3>;
+				cooling-device = <&fan0 4 4>;
+			};
+
+			fan_cdev_4 {
+				trip = <&fan_gpuss1_config4>;
+				cooling-device = <&fan0 5 5>;
+			};
+
+			fan_cdev_5 {
+				trip = <&fan_gpuss1_config5>;
+				cooling-device = <&fan0 6 6>;
+			};
+
+			fan_cdev_6 {
+				trip = <&fan_gpuss1_config6>;
+				cooling-device = <&fan0 7 7>;
+			};
+
+			fan_cdev_7 {
+				trip = <&fan_gpuss1_config7>;
+				cooling-device = <&fan0 8 8>;
+			};
+		};
 	};
 };
