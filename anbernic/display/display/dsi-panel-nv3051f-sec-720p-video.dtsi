@@ -1,0 +1,214 @@
+&mdss_mdp {
+	dsi_nv3051f_sec_720p_video: qcom,mdss_dsi_nv3051f_sec_720p_video {
+		qcom,mdss-dsi-panel-name =
+			"nv3051f sec 720x960 video mode dsi panel 2lane";
+		qcom,mdss-dsi-panel-type = "dsi_video_mode";
+
+		qcom,dsi-sec-ctrl-num = <1>;
+		qcom,dsi-sec-phy-num = <1>;
+
+		qcom,mdss-dsi-virtual-channel-id = <0>;
+		qcom,mdss-dsi-stream = <0>;
+		qcom,mdss-dsi-h-left-border = <0>;
+		qcom,mdss-dsi-h-right-border = <0>;
+		qcom,mdss-dsi-v-top-border = <0>;
+		qcom,mdss-dsi-v-bottom-border = <0>;
+		qcom,mdss-dsi-bpp = <24>;
+		qcom,mdss-dsi-color-order = "rgb_swap_rgb";
+		qcom,mdss-dsi-underflow-color = <0xff>;
+		qcom,mdss-dsi-border-color = <0>;
+		qcom,mdss-dsi-h-sync-pulse = <0>;
+		qcom,mdss-dsi-traffic-mode = "non_burst_sync_event";
+		qcom,mdss-dsi-lane-map = "lane_map_0123";
+		qcom,mdss-dsi-bllp-eof-power-mode;
+		qcom,mdss-dsi-bllp-power-mode;
+		qcom,mdss-dsi-tx-eot-append;
+		qcom,mdss-dsi-lane-0-state;
+		qcom,mdss-dsi-lane-1-state;
+		qcom,mdss-dsi-dma-trigger = "trigger_sw";
+		qcom,mdss-dsi-mdp-trigger = "none";
+		qcom,mdss-dsi-lp11-init;
+		qcom,mdss-dsi-reset-sequence = <1 16>, <0 16>, <1 16>;
+		qcom,mdss-dsi-te-pin-select = <1>;
+		qcom,mdss-dsi-wr-mem-start = <0x2c>;
+		qcom,mdss-dsi-wr-mem-continue = <0x3c>;
+		qcom,mdss-dsi-te-dcs-command = <1>;
+		qcom,mdss-dsi-te-check-enable;
+		qcom,mdss-dsi-te-using-te-pin;
+
+		qcom,mdss-dsi-display-timings {
+			timing@0 {
+				qcom,mdss-dsi-panel-width = <720>;
+				qcom,mdss-dsi-panel-height = <960>;
+				qcom,mdss-dsi-h-front-porch = <10>;
+				qcom,mdss-dsi-h-back-porch = <15>;
+				qcom,mdss-dsi-h-pulse-width = <8>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-h-sync-pulse = <0>;
+				qcom,mdss-dsi-v-back-porch = <90>;
+				qcom,mdss-dsi-v-front-porch = <92>;
+				qcom,mdss-dsi-v-pulse-width = <8>;
+				qcom,mdss-dsi-panel-framerate = <60>;
+
+				qcom,mdss-dsi-on-command = [
+					15 01 00 00 00 00 02 ff 30 // ENEXTC0
+					15 01 00 00 00 00 02 ff 52 // ENEXTC1
+					15 01 00 00 00 00 02 ff 01 // ENEXTC page 1
+					15 01 00 00 00 00 02 e3 00
+					15 01 00 00 00 00 02 20 90
+					15 01 00 00 00 00 02 28 5f
+					15 01 00 00 00 00 02 29 c3
+					15 01 00 00 00 00 02 2a bf
+					15 01 00 00 00 00 02 30 58
+					15 01 00 00 00 00 02 37 9c // VCOM_ADJ1
+					15 01 00 00 00 00 02 38 a7 // VCOM_ADJ2
+					15 01 00 00 00 00 02 39 1f // VCOM_ADJ3
+					15 01 00 00 00 00 02 44 00
+					15 01 00 00 00 00 02 49 3c
+					15 01 00 00 00 00 02 59 fe
+					15 01 00 00 00 00 02 5c 00
+					15 01 00 00 00 00 02 80 20 // BOOST_CTRL1
+					15 01 00 00 00 00 02 91 77 // EXTPW_CTRL2
+					15 01 00 00 00 00 02 92 77 // EXTPW_CTRL3
+					15 01 00 00 00 00 02 a0 55
+					15 01 00 00 00 00 02 a1 50
+					15 01 00 00 00 00 02 a3 58
+					15 01 00 00 00 00 02 a4 9c
+					15 01 00 00 00 00 02 a7 02
+					15 01 00 00 00 00 02 a8 01
+					15 01 00 00 00 00 02 a9 01
+					15 01 00 00 00 00 02 aa fc
+					15 01 00 00 00 00 02 ab 28
+					15 01 00 00 00 00 02 ac 06
+					15 01 00 00 00 00 02 ad 06
+					15 01 00 00 00 00 02 ae 06
+					15 01 00 00 00 00 02 af 03
+					15 01 00 00 00 00 02 b0 08
+					15 01 00 00 00 00 02 b1 26
+					15 01 00 00 00 00 02 b2 28
+					15 01 00 00 00 00 02 b3 28
+					15 01 00 00 00 00 02 b4 03
+					15 01 00 00 00 00 02 b5 08
+					15 01 00 00 00 00 02 b6 26
+					15 01 00 00 00 00 02 b7 08
+					15 01 00 00 00 00 02 b8 26
+					15 01 00 00 00 00 02 c0 00
+					15 01 00 00 00 00 02 c1 00
+					15 01 00 00 00 00 02 c2 00
+					15 01 00 00 00 00 02 c3 0f
+
+					15 01 00 00 00 00 02 ff 30 // ENEXTC0
+					15 01 00 00 00 00 02 ff 52 // ENEXTC1
+					15 01 00 00 00 00 02 ff 02 // ENEXTC page 2
+					15 01 00 00 00 00 02 b0 00 // PGAMVR0
+					15 01 00 00 00 00 02 b1 0f // PGAMVR1
+					15 01 00 00 00 00 02 b2 12 // PGAMVR2
+					15 01 00 00 00 00 02 b3 32 // PGAMVR3
+					15 01 00 00 00 00 02 b4 24 // PGAMVR4
+					15 01 00 00 00 00 02 b5 3f // PGAMVR5
+					15 01 00 00 00 00 02 b6 25 // PGAMPR0
+					15 01 00 00 00 00 02 b7 3f // PGAMPR1
+					15 01 00 00 00 00 02 b8 0e // PGAMPK0
+					15 01 00 00 00 00 02 b9 06 // PGAMPK1
+					15 01 00 00 00 00 02 ba 11 // PGAMPK2
+					15 01 00 00 00 00 02 bb 10 // PGAMPK3
+					15 01 00 00 00 00 02 bc 10 // PGAMPK4
+					15 01 00 00 00 00 02 bd 13 // PGAMPK5
+					15 01 00 00 00 00 02 be 1b // PGAMPK6
+					15 01 00 00 00 00 02 bf 10 // PGAMPK7
+					15 01 00 00 00 00 02 c0 17 // PGAMPK8
+					15 01 00 00 00 00 02 c1 08 // PGAMPK9
+					15 01 00 00 00 00 02 d0 00 // NGAMVR0
+					15 01 00 00 00 00 02 d1 0d // NGAMVR1
+					15 01 00 00 00 00 02 d2 12 // NGAMVR2
+					15 01 00 00 00 00 02 d3 2a // NGAMVR3
+					15 01 00 00 00 00 02 d4 2e // NGAMVR4
+					15 01 00 00 00 00 02 d5 3f // NGAMVR5
+					15 01 00 00 00 00 02 d6 29 // NGAMPR0
+					15 01 00 00 00 00 02 d7 43 // NGAMPR1
+					15 01 00 00 00 00 02 d8 10 // NGAMPK0
+					15 01 00 00 00 00 02 d9 08 // NGAMPK1
+					15 01 00 00 00 00 02 da 13 // NGAMPK2
+					15 01 00 00 00 00 02 db 10 // NGAMPK3
+					15 01 00 00 00 00 02 dc 12 // NGAMPK4
+					15 01 00 00 00 00 02 dd 13 // NGAMPK5
+					15 01 00 00 00 00 02 de 1f // NGAMPK6
+					15 01 00 00 00 00 02 df 1a // NGAMPK7
+					15 01 00 00 00 00 02 e0 1f // NGAMPK8
+					15 01 00 00 00 00 02 e1 0a // NGAMPK9
+
+					15 01 00 00 00 00 02 ff 30 // ENEXTC0
+					15 01 00 00 00 00 02 ff 52 // ENEXTC1
+					15 01 00 00 00 00 02 ff 03 // ENEXTC page 3
+					15 01 00 00 00 00 02 04 51
+					15 01 00 00 00 00 02 05 c0
+					15 01 00 00 00 00 02 06 c0
+					15 01 00 00 00 00 02 08 86
+					15 01 00 00 00 00 02 09 87
+					15 01 00 00 00 00 02 0a 84
+					15 01 00 00 00 00 02 0b 85
+					15 01 00 00 00 00 02 28 33
+					15 01 00 00 00 00 02 29 33
+					15 01 00 00 00 00 02 2a db
+					15 01 00 00 00 00 02 2b da
+					15 01 00 00 00 00 02 2c dd
+					15 01 00 00 00 00 02 2d dc
+					15 01 00 00 00 00 02 34 81
+					15 01 00 00 00 00 02 35 53
+					15 01 00 00 00 00 02 37 23
+					15 01 00 00 00 00 02 40 84
+					15 01 00 00 00 00 02 41 85
+					15 01 00 00 00 00 02 42 82
+					15 01 00 00 00 00 02 43 83
+					15 01 00 00 00 00 02 44 33
+					15 01 00 00 00 00 02 45 da
+					15 01 00 00 00 00 02 46 d9
+					15 01 00 00 00 00 02 47 33
+					15 01 00 00 00 00 02 48 dc
+					15 01 00 00 00 00 02 49 db
+					15 01 00 00 00 00 02 50 80
+					15 01 00 00 00 00 02 51 81
+					15 01 00 00 00 00 02 52 02
+					15 01 00 00 00 00 02 53 01
+					15 01 00 00 00 00 02 54 33
+					15 01 00 00 00 00 02 55 de
+					15 01 00 00 00 00 02 56 dd
+					15 01 00 00 00 00 02 57 33
+					15 01 00 00 00 00 02 58 e0
+					15 01 00 00 00 00 02 59 df
+					15 01 00 00 00 00 02 80 00
+					15 01 00 00 00 00 02 81 01
+					15 01 00 00 00 00 02 82 06
+					15 01 00 00 00 00 02 83 07
+					15 01 00 00 00 00 02 84 04
+					15 01 00 00 00 00 02 85 05
+					15 01 00 00 00 00 02 92 03
+					15 01 00 00 00 00 02 93 02
+					15 01 00 00 00 00 02 96 00
+					15 01 00 00 00 00 02 97 01
+					15 01 00 00 00 00 02 98 06
+					15 01 00 00 00 00 02 99 07
+					15 01 00 00 00 00 02 9a 04
+					15 01 00 00 00 00 02 9b 05
+					15 01 00 00 00 00 02 a8 03
+					15 01 00 00 00 00 02 a9 02
+
+					15 01 00 00 00 00 02 ff 30 // ENEXTC0
+					15 01 00 00 00 00 02 ff 52 // ENEXTC1
+					15 01 00 00 00 00 02 ff 00 // ENEXTC page 0
+					15 01 00 00 00 00 02 36 01 // Memory data access control bgr = 0, ss = 0, gs = 1
+					15 01 00 00 00 00 02 53 2c // Write CTRL Display bctrl = 1, disp_dim = 1, backlight_on = 1
+					05 01 00 00 c8 00 02 11 00 // Sleep out
+					05 01 00 00 64 00 02 29 00 // Display on
+				];
+				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+
+				qcom,mdss-dsi-off-command = [
+					05 01 00 00 10 00 02 28 00 // Display off
+					05 01 00 00 32 00 02 10 00 // Sleep in
+				];
+				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
+			};
+		};
+	};
+};

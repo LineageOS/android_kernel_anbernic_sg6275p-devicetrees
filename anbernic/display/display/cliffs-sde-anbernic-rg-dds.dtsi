@@ -1,1 +1,311 @@
 #include "../../../qcom/display/display/cliffs-sde-display.dtsi"
+#include "dsi-panel-nv3051f-720p-video.dtsi"
+#include "dsi-panel-nv3051f-sec-720p-video.dtsi"
+
+&tlmm {
+	display_sec_iovcc_en_default: display_sec_iovcc_en_default {
+		mux {
+			pins = "gpio71";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio71";
+			drive-strength = <2>;   /* 2 mA */
+			bias-disable;           /* NO PULL */
+			output-high;
+		};
+	};
+
+	display_sec_vci_en_default: display_sec_vci_en_default {
+		mux {
+			pins = "gpio25";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio25";
+			drive-strength = <2>;   /* 2 mA */
+			bias-disable;           /* NO PULL */
+			output-high;
+		};
+	};
+
+	tp_sec_vdd_en_default: tp_sec_vdd_en_default {
+		mux {
+			pins = "gpio30";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio30";
+			drive-strength = <2>;   /* 2 mA */
+			bias-disable;           /* NO PULL */
+			output-high;
+		};
+	};
+};
+
+&soc {
+	display_sec_iovcc: display_gpio_regulator@2 {
+		compatible = "qti-regulator-fixed";
+		regulator-name = "display_sec_iovcc";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		regulator-enable-ramp-delay = <1000>;
+		gpio = <&tlmm 71 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&display_sec_iovcc_en_default>;
+	};
+
+	display_sec_vci: display_gpio_regulator@3 {
+		compatible = "qti-regulator-fixed";
+		regulator-name = "display_sec_vci";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-enable-ramp-delay = <1000>;
+		gpio = <&tlmm 25 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&display_sec_vci_en_default>;
+	};
+
+	tp_sec_vdd: display_gpio_regulator@4 {
+		compatible = "qti-regulator-fixed";
+		regulator-name = "tp_sec_vdd";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-enable-ramp-delay = <1000>;
+		enable-active-high;
+		gpio = <&tlmm 30 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&tp_sec_vdd_en_default>;
+	};
+};
+
+&dsi_nv3051f_720p_video {
+	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_amoled>;
+	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_pwm";
+	qcom,mdss-dsi-bl-min-level = <1>;
+	qcom,mdss-dsi-bl-max-level = <4095>;
+	qcom,bl-pmic-pwm-period-usecs = <100>;
+	qcom,platform-reset-gpio = <&tlmm 177 0>;
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+
+	qcom,mdss-dsi-display-timings {
+		timing@0 {
+			qcom,mdss-dsi-panel-phy-timings = [00 1a 06 06 16 20 07
+				07 07 02 04 00 16 0c];
+			qcom,display-topology = <1 0 1>;
+			qcom,default-topology-index = <0>;
+			qcom,mdss-dsi-panel-clockrate = <741176289>;
+		};
+	};
+};
+
+&dsi_nv3051f_sec_720p_video {
+	qcom,panel-sec-supply-entries = <&dsi_panel_pwr_supply_amoled>;
+	qcom,mdss-dsi-sec-bl-pmic-control-type = "bl_ctrl_pwm";
+	qcom,mdss-dsi-bl-min-level = <1>;
+	qcom,mdss-dsi-bl-max-level = <4095>;
+	qcom,bl-pmic-pwm-period-usecs = <100>;
+	qcom,platform-sec-reset-gpio = <&tlmm 3 0x00>;
+	qcom,dsi-select-sec-clocks = "pll_byte_clk1", "pll_dsi_clk1";
+
+	qcom,mdss-dsi-display-timings {
+		timing@0 {
+			qcom,mdss-dsi-panel-phy-timings = [00 17 05 05 14 1f 06
+				06 06 02 04 00 14 0b];
+			qcom,display-topology = <1 0 1>;
+			qcom,default-topology-index = <0>;
+			qcom,mdss-dsi-panel-clockrate = <625833293>;
+		};
+	};
+};
+
+&pmxr2230_gpios {
+	lcd_backlight_ctrl {
+		lcd_backlight_pwm_default: lcd_backlight_pwm_default {
+			pins = "gpio11";
+			function = "func1";
+			input-disable;
+			output-low;
+			bias-disable;
+			power-source = <0>;
+			qcom,drive-strength = <3>;
+		};
+	};
+
+	lcd_sec_backlight_ctrl {
+		lcd_sec_backlight_pwm_default: lcd_sec_backlight_pwm_default {
+			pins = "gpio9";
+			function = "func1";
+			input-disable;
+			output-low;
+			bias-disable;
+			power-source = <0>;
+			qcom,drive-strength = <3>;
+		};
+	};
+};
+	
+&sde_dsi1_active {
+	mux {
+		pins = "gpio3";
+	};
+
+	config {
+		pins = "gpio3";
+	};
+};
+
+&sde_dsi1_suspend {
+	mux {
+		pins = "gpio3";
+	};
+
+	config {
+		pins = "gpio3";
+	};
+};
+
+&sde_dp {
+	status = "disabled";
+};
+
+&sde_dsi {
+	pwms = <&pmxr2230_pwm 2 0>;
+
+	pinctrl-names = "panel_active", "panel_suspend", "pwm_pin";
+	pinctrl-2 = <&lcd_backlight_pwm_default>;
+
+	qcom,dsi-default-panel = <&dsi_nv3051f_720p_video>;
+};
+
+&sde_dsi1 {
+	vddio-supply = <&display_sec_iovcc>;
+	vci-supply = <&display_sec_vci>;
+
+	pwms = <&pmxr2230_pwm 3 0>;
+
+	pinctrl-names = "panel_active", "panel_suspend", "pwm_pin";
+	pinctrl-2 = <&lcd_sec_backlight_pwm_default>;
+
+	qcom,dsi-default-panel = <&dsi_nv3051f_sec_720p_video>;
+};
+
+&mdss_mdp {
+	connectors = <&sde_dsi &sde_dsi1 &smmu_sde_unsec &sde_wb1 &sde_wb2 &sde_rscc>;
+};
+
+&tlmm {
+	/* touchscreen pins */
+	pmx_sec_ts_active {
+		sec_ts_active: sec_ts_active {
+			mux {
+				pins = "gpio133", "gpio135";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio133", "gpio135";
+				drive-strength = <8>;
+				bias-pull-up;
+			};
+		};
+	};
+
+	pmx_sec_ts_reset_suspend {
+		sec_ts_reset_suspend: sec_ts_reset_suspend {
+			mux {
+				pins = "gpio133";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio133";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+	};
+
+	pmx_sec_ts_int_suspend {
+		sec_ts_int_suspend: sec_ts_int_suspend {
+			mux {
+				pins = "gpio135";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio135";
+				drive-strength = <2>;
+				bias-pull-down;
+			};
+		};
+	};
+
+	pmx_sec_ts_release {
+		sec_ts_release: sec_ts_release {
+			mux {
+				pins = "gpio133", "gpio135";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio133", "gpio135";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+	};
+};
+
+&qupv3_se3_i2c {
+	status = "ok";
+	qcom,touch-active = "focaltech,fts_ts";
+
+	focaltech@38 {
+		compatible = "focaltech,fts_ts";
+		reg = <0x38>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <135 0x2008>;
+		focaltech,reset-gpio = <&tlmm 133 0>;
+		focaltech,irq-gpio = <&tlmm 135 0x2008>;
+		focaltech,max-touch-number = <10>;
+		focaltech,display-coords = <0 0 720 960>;
+		focaltech,touch-type = "secondary";
+		vdd-supply = <&tp_sec_vdd>;
+		pinctrl-names = "pmx_sec_ts_active", "pmx_sec_ts_suspend", "pmx_sec_ts_release";
+		pinctrl-0 = <&sec_ts_active>;
+		pinctrl-1 = <&sec_ts_int_suspend &sec_ts_reset_suspend>;
+		pinctrl-2 = <&sec_ts_release>;
+		panel = <&dsi_nv3051f_sec_720p_video>;
+	};
+};
+
+&qupv3_se4_i2c {
+	status = "ok";
+	qcom,touch-active = "focaltech,fts_ts";
+
+	focaltech@38 {
+		compatible = "focaltech,fts_ts";
+		reg = <0x38>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <129 0x2008>;
+		focaltech,reset-gpio = <&tlmm 128 0>;
+		focaltech,irq-gpio = <&tlmm 129 0x2008>;
+		focaltech,max-touch-number = <10>;
+		focaltech,display-coords = <0 0 720 1200>;
+		vdd-supply = <&L22B>;
+		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend", "pmx_ts_release";
+		pinctrl-0 = <&ts_active>;
+		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
+		pinctrl-2 = <&ts_release>;
+		panel = <&dsi_nv3051f_720p_video>;
+	};
+};
+
+&joystick {
+	panel = <&dsi_nv3051f_720p_video>;
+	secondary-panel = <&dsi_nv3051f_sec_720p_video>;
+};
