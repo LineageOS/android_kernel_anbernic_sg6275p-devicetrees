@@ -10,7 +10,8 @@ add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o
 CLIFFS_BASE_DTB += ../qcom/cliffs.dtb ../qcom/cliffs7.dtb
 CLIFFS_APQ_BASE_DTB += ../qcom/cliffsp.dtb ../qcom/cliffs7p.dtb
 
-CLIFFS_BOARDS +=
+CLIFFS_BOARDS += \
+		cliffs-anbernic-rg-dds-overlay.dtbo
 
 cliffs-dtb-$(CONFIG_ARCH_CLIFFS) += $(CLIFFS_BOARDS) $(CLIFFS_BASE_DTB) $(CLIFFS_APQ_BASE_DTB)
 cliffs-overlays-dtb-$(CONFIG_ARCH_CLIFFS) += $(CLIFFS_BOARDS) $(CLIFFS_BASE_DTB) $(CLIFFS_APQ_BASE_DTB)
