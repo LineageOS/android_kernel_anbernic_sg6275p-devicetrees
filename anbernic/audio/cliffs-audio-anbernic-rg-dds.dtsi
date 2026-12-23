@@ -1,2 +1,120 @@
 #include "../../qcom/audio/cliffs-audio-overlay.dtsi"
 
+&wsa_swr_gpios {
+	/delete-property/ qcom,tlmm-pins;
+};
+
+&wsa884x_0220 {
+	status = "disabled";
+};
+
+&wsa884x_0221 {
+	status = "disabled";
+};
+
+&fm_i2s1_gpios {
+	status = "ok";
+};
+
+&pineapple_snd {
+	qcom,wcn-bt = <0>;
+	qcom,ext-disp-audio-rx = <1>;
+	qcom,model = "cliffs-mtp-wcd9395-cliffs7-snd-card";
+	qcom,audio-routing =
+		"AMIC1", "Analog Mic1",
+		"AMIC1", "MIC BIAS1",
+		"AMIC2", "Analog Mic2",
+		"AMIC2", "MIC BIAS2",
+		"AMIC3", "Analog Mic3",
+		"AMIC3", "MIC BIAS3",
+		"VA AMIC1", "Analog Mic1",
+		"VA AMIC1", "VA MIC BIAS1",
+		"VA AMIC3", "Analog Mic3",
+		"VA AMIC3", "VA MIC BIAS3",
+		"TX DMIC0", "Digital Mic0",
+		"TX DMIC0", "MIC BIAS3",
+		"TX DMIC1", "Digital Mic1",
+		"TX DMIC1", "MIC BIAS3",
+		"TX DMIC2", "Digital Mic2",
+		"TX DMIC2", "MIC BIAS1",
+		"TX DMIC3", "Digital Mic3",
+		"TX DMIC3", "MIC BIAS1",
+		"IN1_HPHL", "HPHL_OUT",
+		"IN2_HPHR", "HPHR_OUT",
+		"IN3_EAR", "AUX_OUT",
+		"RX_TX DEC0_INP", "TX DEC0 MUX",
+		"RX_TX DEC1_INP", "TX DEC1 MUX",
+		"RX_TX DEC2_INP", "TX DEC2 MUX",
+		"RX_TX DEC3_INP", "TX DEC3 MUX",
+		"TX SWR_INPUT", "WCD_TX_OUTPUT",
+		"VA SWR_INPUT", "VA_SWR_CLK",
+		"VA SWR_INPUT", "WCD_TX_OUTPUT",
+		"VA_AIF1 CAP", "VA_SWR_CLK",
+		"VA_AIF2 CAP", "VA_SWR_CLK",
+		"VA DMIC0", "Digital Mic0",
+		"VA DMIC1", "Digital Mic1",
+		"VA DMIC2", "Digital Mic2",
+		"VA DMIC3", "Digital Mic3",
+		"VA DMIC0", "VA MIC BIAS3",
+		"VA DMIC1", "VA MIC BIAS3",
+		"VA DMIC2", "VA MIC BIAS1",
+		"VA DMIC3", "VA MIC BIAS1";
+	qcom,msm-mbhc-usbc-audio-supported = <0>;
+	qcom,msm-mbhc-hphl-swh = <0>;
+	qcom,msm-mbhc-gnd-swh = <1>;
+
+	wcd939x-i2c-handle = <&wcd_usbss>;
+	qcom,wcd-disable-legacy-surge;
+	qcom,wcn-bt-ext = <1>;
+	qcom,wsa-max-devs = <0>;
+	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc",
+					   "wcd939x_codec";
+	asoc-codec  = <&stub_codec>, <&lpass_cdc>,
+			      <&wcd939x_codec>;
+	/delete-property/ qcom,cdc-dmic01-gpios;
+	/delete-property/ qcom,cdc-dmic23-gpios;
+	qcom,mi2s-audio-intf = <1>;
+	qcom,sec-mi2s-gpios = <&fm_i2s1_gpios>;
+	qcom,sec-mi2s-rx-codecs = <&aw883xx_35>, <&aw883xx_34>;
+};
+
+&wcd939x_codec {
+	qcom,usbcss-hs-xtalk-config = <2>;
+	qcom,usbcss-hs-rdson = <600>;
+	qcom,usbcss-hs-r2 = <7550>;
+	qcom,usbcss-hs-r3 = <1>;
+	qcom,usbcss-hs-r4 = <330>;
+	qcom,usbcss-hs-r5 = <5>;
+	qcom,usbcss-hs-r6 = <1>;
+	qcom,usbcss-hs-r7 = <5>;
+	qcom,usbcss-hs-lin-k-aud = <13>;
+	qcom,usbcss-hs-lin-k-gnd = <13>;
+};
+
+&qupv3_se0_i2c {
+	status = "okay";
+
+	aw883xx_34: aw883xx_smartpa@34 {
+		compatible = "awinic,aw883xx_smartpa";
+		reg = <0x34>;
+		irq-gpio = <&tlmm 14 0>;
+		reset-gpio = <&tlmm 1 0>;
+		sync-load = <1>;
+		sound-channel = <0>;
+		re-min = <1000>;
+		re-max = <40000>;
+		status = "okay";
+	};
+
+	aw883xx_35: aw883xx_smartpa@35 {
+		compatible = "awinic,aw883xx_smartpa";
+		reg = <0x35>;
+		irq-gpio = <&tlmm 0 0>;
+		reset-gpio = <&tlmm 2 0>;
+		sync-load = <1>;
+		sound-channel = <1>;
+		re-min = <1000>;
+		re-max = <40000>;
+		status = "okay";
+	};
+};
