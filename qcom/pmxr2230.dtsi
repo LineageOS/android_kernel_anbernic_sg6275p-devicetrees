@@ -29,12 +29,12 @@
 			#interrupt-cells = <2>;
 		};
 
-		pmxr2230_pwm_1: pwms@e800 {
+		pmxr2230_pwm: pwms@e800 {
 			compatible = "qcom,pwm-lpg";
 			reg = <0xe800>;
 			reg-names = "lpg-base";
 			#pwm-cells = <2>;
-			qcom,num-lpg-channels = <3>;
+			qcom,num-lpg-channels = <4>;
 			nvmem = <&pmk8550_sdam_21 &pmk8550_sdam_22>;
 			nvmem-names = "lpg_chan_sdam", "lut_sdam";
 			qcom,lut-sdam-base = <0x45>;
@@ -68,22 +68,15 @@
 				qcom,ramp-pattern-repeat;
 				qcom,lpg-sdam-base = <0x64>;
 			};
-		};
 
-		pmxr2230_pwm_2: pwms@e900 {
-			compatible = "qcom,pwm-lpg";
-			reg = <0xe900>;
-			reg-names = "lpg-base";
-			#pwm-cells = <2>;
-			qcom,num-lpg-channels = <1>;
-		};
-
-		pmxr2230_pwm_4: pwms@eb00 {
-			compatible = "qcom,pwm-lpg";
-			reg = <0xeb00>;
-			reg-names = "lpg-base";
-			#pwm-cells = <2>;
-			qcom,num-lpg-channels = <1>;
+			lpg@4 {
+				qcom,lpg-chan-id = <4>;
+				qcom,ramp-step-ms = <100>;
+				qcom,ramp-low-index = <0>;
+				qcom,ramp-high-index = <19>;
+				qcom,ramp-pattern-repeat;
+				qcom,lpg-sdam-base = <0x72>;
+			};
 		};
 
 		pmxr2230_rgb: qcom,leds@ef00 {
@@ -92,21 +85,21 @@
 
 			red {
 				label = "red";
-				pwms = <&pmxr2230_pwm_1 0 1000000>;
+				pwms = <&pmxr2230_pwm 0 1000000>;
 				led-sources = <0>;
 				linux,default-trigger = "timer";
 			};
 
 			green {
 				label = "green";
-				pwms = <&pmxr2230_pwm_1 1 1000000>;
+				pwms = <&pmxr2230_pwm 1 1000000>;
 				led-sources = <1>;
 				linux,default-trigger = "timer";
 			};
 
 			blue {
 				label = "blue";
-				pwms = <&pmxr2230_pwm_1 2 1000000>;
+				pwms = <&pmxr2230_pwm 2 1000000>;
 				led-sources = <2>;
 				linux,default-trigger = "timer";
 			};

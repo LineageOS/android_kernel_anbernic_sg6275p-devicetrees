@@ -61,7 +61,7 @@
 	/delete-property/ lab-supply;
 	/delete-property/ ibb-supply;
 
-	pwms = <&pmxr2230_pwm_4 0 0>;
+	pwms = <&pmxr2230_pwm 3 0>;
 	pinctrl-names = "panel_active", "panel_suspend", "pwm_pin";
 	pinctrl-2 = <&lcd_backlight_pwm_default>;
 };
