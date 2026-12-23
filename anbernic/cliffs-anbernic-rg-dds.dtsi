@@ -1,2 +1,85 @@
 #include "../qcom/cliffs-mtp.dtsi"
 #include "../qcom/cliffs-pm7550ba.dtsi"
+
+&tlmm {
+	key_hall {
+		hall_int_default: hall-int-default {
+			mux {
+				pins = "gpio152";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio152";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+	};
+
+	key_nav {
+		key_display_default: key_display_default {
+			mux {
+				pins = "gpio136";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio136";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+
+		key_assistant_default: key_assistant_default {
+			mux {
+				pins = "gpio68";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio68";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	};
+};
+
+&soc {
+	gpio_key {
+		pinctrl-0 = <&key_vol_up_default>, <&hall_int_default>, <&key_display_default>, <&key_assistant_default>;
+
+		hall_switch {
+			label = "hall_switch";
+			gpios = <&tlmm 152 GPIO_ACTIVE_LOW>;
+			linux,input-type = <EV_SW>;
+			linux,code = <SW_LID>;
+			gpio-key,wakeup;
+			debounce-interval = <200>;
+			linux,can-disable;
+		};
+
+		display {
+			label = "display";
+			gpios = <&tlmm 136 GPIO_ACTIVE_LOW>;
+			linux,input-type = <1>;
+			linux,code = <KEY_F24>;
+			gpio-key,wakeup;
+			debounce-interval = <15>;
+			linux,can-disable;
+		};
+
+		assistant {
+			label = "assistant";
+			gpios = <&tlmm 68 GPIO_ACTIVE_LOW>;
+			linux,input-type = <1>;
+			linux,code = <KEY_ASSISTANT>;
+			gpio-key,wakeup;
+			debounce-interval = <15>;
+			linux,can-disable;
+		};
+	};
+};
