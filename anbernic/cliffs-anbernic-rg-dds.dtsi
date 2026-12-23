@@ -480,3 +480,55 @@
 			<&key_rg_default>;
 	};
 };
+
+&pm7550ba_vib {
+	status = "disabled";
+};
+
+&tlmm {
+	haptic_pull_up: haptic_pull_up {
+		mux {
+			pins = "gpio72", "gpio99";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio72", "gpio99";
+			drive-strength = <2>;
+			bias-pull-up;
+			input-enable;
+		};
+	};
+};
+
+&qupv3_se0_i2c {
+	haptic_hv@5a {
+		compatible = "awinic,haptic_hv";
+		reg = <0x5a>;
+		irq-gpio = <&tlmm 99 0>;
+		reset-gpio = <&tlmm 72 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&haptic_pull_up>;
+		f0_pre = <1700>;
+		mode = /bits/ 8 <5>;
+		aw8693x_f0_cali_percent = /bits/ 8 <15>;
+		aw8693x_gain_bypass = /bits/ 8 <1>;
+		aw8693x_uvlo_vol_default = /bits/ 8 <0>;
+		aw8693x_cont_smart_loop = /bits/ 8 <0>;
+		aw8693x_cont_drv1_lvl = /bits/ 8 <0x7f>;
+		aw8693x_cont_lra_vrms = <2500>;
+		aw8693x_cont_brk_time = /bits/ 8 <0x08>;
+		aw8693x_cont_track_margin = /bits/ 8 <0x0f>;
+		aw8693x_cont_brk_gain = /bits/ 8 <0x08>;
+		aw8693x_cont_drv1_time = /bits/ 8 <0x04>;
+		aw8693x_cont_drv2_time = /bits/ 8 <0x14>;
+		aw8693x_duration_time = /bits/ 8 <20 30 60>;
+		aw8693x_d2s_gain = /bits/ 8 <0x04>;
+		aw8693x_trig_config = /bits/ 8 <0 0 0 1 0 2 0 0
+						 0 0 0 1 0 2 0 0
+						 0 0 0 1 0 2 0 0>;
+		aw8693x_bst_vol_default = <8500>;
+		aw8693x_is_enabled_track_en;
+		aw8693x_is_enabled_auto_bst;
+	};
+};
