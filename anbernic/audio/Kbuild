@@ -1,0 +1,7 @@
+DTC_INCLUDE += $(srctree)/../sg6275p-modules/qcom/opensource/audio-kernel/include
+
+dtbo-$(CONFIG_ARCH_CLIFFS) += ../../qcom/audio/cliffs-audio.dtbo
+
+ always-y    := $(dtb-y) $(dtbo-y)
+ subdir-y    := $(dts-dirs)
+ clean-files    := *.dtb *.dtbo
