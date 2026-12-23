@@ -83,3 +83,28 @@
 		};
 	};
 };
+
+&pmxr2230_rgb {
+	/*
+	 * Blue's pwm channel used for display backlight instead.
+	 */
+	/delete-node/ blue;
+};
+
+&soc {
+	leds {
+		compatible = "gpio-leds";
+
+		yellow {
+			/* 
+			 * Register the top yellow light as blue.
+			 * This saves us from having to change a lot in userspace.
+			 */
+			label = "blue";
+			gpios = <&tlmm 4 0>;
+			linux,default-trigger = "none";
+			default-state = "off";
+			retain-state-suspended;
+		};
+	};
+};
